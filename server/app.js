@@ -18,9 +18,11 @@ import hbs from 'hbs'
 
 //Se importan las rutas de la aplicación 
 
-import indexRouter from '#routes/index.js';
  
 import usersRouter from '#routes/users.js';
+import {homeRouter,diagRouter} from '#routes/index.js';
+
+
 //Importando el registrador de helper
 import {registerViteHelper} from './lib/vite.js'
 //importando la función de configuración de hbs
@@ -72,7 +74,10 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 //Registramos las rutas de la aplicación
 //debug("🛣️Registrando rutas");
 logger.info('🛣️Registrando rutas')
-app.use('/', indexRouter);
+
+app.use('/', homeRouter);
+if (process.env.NODE_ENV !== "production"){app.use("/",diagRouter);}
+
 app.use('/users', usersRouter);
 
 // catch 404 and forward to error handler

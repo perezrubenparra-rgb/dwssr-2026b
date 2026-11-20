@@ -30,6 +30,9 @@ export default defineConfig({
             '^/$': {
                 target: `http://localhost:${process.env.PORT || 3000}`,
             },
+            '/users': {
+                target: `http://localhost:${process.env.PORT || 3000}`,
+            },
         },
     },
     //configurando el build
